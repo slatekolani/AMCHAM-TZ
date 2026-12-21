@@ -57,9 +57,10 @@
         <meta name="geo.position" content="-6.754;39.282">
         <meta name="ICBM" content="-6.754, 39.282">
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+        <link rel="icon" href="/favicon.ico?v=4" sizes="any">
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=4">
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=4">
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=4">
         <link rel="manifest" href="/site.webmanifest">
 
         <link rel="canonical" href="{{ $seoCanonical }}">
@@ -80,7 +81,7 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=roboto:400,500,700,900|poppins:400,500,600,700,800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=bodoni-moda:400,500,600,700&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         @routes
@@ -92,3 +93,4 @@
         @inertia
     </body>
 </html>
+

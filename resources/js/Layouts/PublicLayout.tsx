@@ -166,18 +166,12 @@ export default function PublicLayout({ canLogin = true, canRegister = true, seo,
                 }
             >
                 <div className={'mx-auto flex max-w-[90rem] items-center justify-between gap-5 px-5 transition-all duration-300 sm:px-8 xl:gap-7 xl:px-10 2xl:gap-10 ' + (scrolled ? 'h-[4.75rem] lg:h-[5.25rem]' : 'h-24 lg:h-[7.25rem]')}>
-                    <Link href="/" className="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                    <Link href="/" className="flex min-w-0 items-center">
                         <img
                             src={t('site_logo_image', '/images/brand/amcham-logo.png')}
-                            alt="AMCHAM Tanzania"
-                            className={'w-auto shrink-0 transition-all duration-300 ' + (scrolled ? 'h-11 lg:h-14' : 'h-14 lg:h-[4.75rem]')}
+                            alt="AMCHAM Tanzania — American Chamber of Commerce"
+                            className={'w-auto shrink-0 transition-all duration-300 ' + (scrolled ? 'h-14 lg:h-16' : 'h-16 lg:h-[5.25rem]')}
                         />
-                        <span className="flex min-w-0 flex-col leading-tight">
-                            <span className={'font-bold tracking-tight text-navy-800 transition-all duration-300 ' + (scrolled ? 'text-[15px] sm:text-base' : 'text-base sm:text-lg')}>
-                                {t('brand_name', 'AmCham Tanzania')}
-                            </span>
-                            <span className="text-[10.5px] font-medium tracking-wide text-ink-faint sm:text-xs">{t('brand_descriptor', 'American Chamber of Commerce')}</span>
-                        </span>
                     </Link>
 
                     <DesktopNav className="hidden shrink-0 xl:flex" />
@@ -230,12 +224,8 @@ export default function PublicLayout({ canLogin = true, canRegister = true, seo,
                     <div className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm animate-fade-in" onClick={() => setMenuOpen(false)} />
                     <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-card-lg animate-fade-up">
                         <div className="flex h-20 items-center justify-between border-b border-line px-6">
-                            <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-3">
-                                <img src={t('site_logo_image', '/images/brand/amcham-logo.png')} alt="AMCHAM Tanzania" className="h-12 w-auto" />
-                                <span className="flex flex-col leading-tight">
-                                    <span className="text-[15px] font-bold tracking-tight text-navy-800">AmCham Tanzania</span>
-                                    <span className="text-[10.5px] font-medium tracking-wide text-ink-faint">American Chamber of Commerce</span>
-                                </span>
+                            <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center">
+                                <img src={t('site_logo_image', '/images/brand/amcham-logo.png')} alt="AMCHAM Tanzania — American Chamber of Commerce" className="h-14 w-auto" />
                             </Link>
                             <button
                                 onClick={() => setMenuOpen(false)}
@@ -295,13 +285,9 @@ export default function PublicLayout({ canLogin = true, canRegister = true, seo,
                 <div className="mx-auto max-w-shell px-5 pb-10 pt-16 sm:px-8 lg:pt-20">
                     <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
                         <div className="md:col-span-2 lg:col-span-4">
-                            <div className="flex items-center gap-3.5">
-                                <img src={t('site_logo_image', '/images/brand/amcham-logo.png')} alt="AMCHAM Tanzania" className="h-16 w-auto" />
-                                <div className="leading-tight">
-                                    <p className="text-base font-bold">{t('brand_name', 'AmCham Tanzania')}</p>
-                                    <p className="text-xs font-medium text-white/50">{t('brand_descriptor', 'American Chamber of Commerce')}</p>
-                                </div>
-                            </div>
+                            <Link href="/" className="inline-block rounded-xl bg-white px-5 py-4 shadow-card">
+                                <img src={t('site_logo_image', '/images/brand/amcham-logo.png')} alt="AMCHAM Tanzania — American Chamber of Commerce" className="h-20 w-auto" />
+                            </Link>
                             <p className="mt-6 max-w-md text-sm leading-7 text-white/55">
                                 Advancing trade and investment between the United States and Tanzania through advocacy,
                                 events, publications and a trusted network of member companies.

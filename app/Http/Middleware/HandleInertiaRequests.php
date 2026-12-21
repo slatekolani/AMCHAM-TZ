@@ -92,7 +92,6 @@ class HandleInertiaRequests extends Middleware
                         ->get(['id', 'uuid', 'title', 'slug', 'summary', 'cover_image_path']),
                     'workingGroups' => WorkingGroup::published()
                         ->orderBy('sort_order')
-                        ->take(5)
                         ->get(['id', 'uuid', 'title', 'slug', 'summary', 'cover_image_path']),
                     'workingGroupsTotal' => WorkingGroup::published()->count(),
                 ],

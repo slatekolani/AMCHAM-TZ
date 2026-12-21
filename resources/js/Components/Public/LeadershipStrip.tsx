@@ -5,34 +5,7 @@ import Icon from '@/Components/Public/Icon';
 import Reveal from '@/Components/Public/Reveal';
 import BoardMemberDialog from '@/Components/Public/BoardMemberDialog';
 import { btn, eyebrow as eyebrowClass, eyebrowDot, sectionPad, shell } from '@/Components/Public/ui';
-
-/**
- * Board titles usually arrive as "Board Member | Partner, Deloitte" — split so the seat and
- * the organisation can be typeset differently.
- *
- * Some records carry no separator. A short one ("Executive Director") is a seat, but a long
- * one ("Public Policy Manager for East and Horn of Africa, Meta Inc.") is really an
- * organisation line — setting that in the seat's uppercase crimson would shout.
- */
-const SEAT_MAX_LENGTH = 32;
-
-function splitTitle(roleTitle: string): { seat: string | null; org: string | null } {
-    const [first, ...rest] = roleTitle.split('|').map((part) => part.trim());
-
-    if (rest.length > 0) {
-        return { seat: first, org: rest.join(' | ') };
-    }
-
-    return first.length > SEAT_MAX_LENGTH ? { seat: null, org: first } : { seat: first, org: null };
-}
-
-function initials(name: string): string {
-    return name
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((part) => part.charAt(0))
-        .join('');
-}
+import { initials, splitTitle } from '@/utils/boardMember';
 
 export default function LeadershipStrip({ members = [], copy = {} }: { members?: BoardMember[]; copy?: Record<string, string> }) {
     const [selected, setSelected] = useState<BoardMember | null>(null);
@@ -92,48 +65,67 @@ export default function LeadershipStrip({ members = [], copy = {} }: { members?:
                 >
                     {members.map((member, index) => {
                         const { seat, org } = splitTitle(member.role_title);
+                        const hasLinkedIn = Boolean(member.linkedin_url);
+
+                        const cardInner = (
+                            <>
+                                <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-navy-100">
+                                    {/* Portraits stay in full colour — desaturating people reads as memorial. */}
+                                    {member.photo_path ? (
+                                        <img
+                                            src={member.photo_path}
+                                            alt={member.name}
+                                            loading="lazy"
+                                            className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.04]"
+                                        />
+                                    ) : (
+                                        <span className="grid h-full w-full place-items-center font-display text-3xl font-semibold text-navy-400">
+                                            {initials(member.name)}
+                                        </span>
+                                    )}
+                                    <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-navy-950/70 via-navy-950/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                                    />
+                                </div>
+
+                                <figcaption className="mt-4">
+                                    <span aria-hidden="true" className="block h-px w-7 bg-gold transition-all duration-300 group-hover:w-12" />
+                                    <p className="mt-3 text-sm font-bold leading-snug text-navy-800">{member.name}</p>
+                                    {seat && <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-crimson">{seat}</p>}
+                                    {org && <p className="mt-1.5 text-xs leading-5 text-ink-faint">{org}</p>}
+                                    {/* Touch devices never hover, so the cue stays visible until there is a pointer. */}
+                                    <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-crimson transition-opacity duration-200 lg:opacity-0 lg:group-hover:opacity-100">
+                                        {hasLinkedIn ? copy.leadership_linkedin_label || 'View LinkedIn profile' : copy.leadership_profile_label || 'View profile'}
+                                        <Icon name="arrow-up-right" className="h-3 w-3" />
+                                    </span>
+                                </figcaption>
+                            </>
+                        );
 
                         return (
                             <Reveal key={member.id} delay={(index % 6) * 70} className="w-[78vw] shrink-0 snap-center sm:w-[44vw] lg:w-auto lg:shrink">
                                 <figure className="group">
-                                  <button
-                                      type="button"
-                                      onClick={() => setSelected(member)}
-                                      className="block w-full text-left"
-                                      aria-label={`View profile of ${member.name}`}
-                                  >
-                                    <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-navy-100">
-                                        {/* Portraits stay in full colour — desaturating people reads as memorial. */}
-                                        {member.photo_path ? (
-                                            <img
-                                                src={member.photo_path}
-                                                alt={member.name}
-                                                loading="lazy"
-                                                className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.04]"
-                                            />
-                                        ) : (
-                                            <span className="grid h-full w-full place-items-center font-display text-3xl font-semibold text-navy-400">
-                                                {initials(member.name)}
-                                            </span>
-                                        )}
-                                        <span
-                                            aria-hidden="true"
-                                            className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-navy-950/70 via-navy-950/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                                        />
-                                    </div>
-
-                                    <figcaption className="mt-4">
-                                        <span aria-hidden="true" className="block h-px w-7 bg-gold transition-all duration-300 group-hover:w-12" />
-                                        <p className="mt-3 text-sm font-bold leading-snug text-navy-800">{member.name}</p>
-                                        {seat && <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-crimson">{seat}</p>}
-                                        {org && <p className="mt-1.5 text-xs leading-5 text-ink-faint">{org}</p>}
-                                        {/* Touch devices never hover, so the cue stays visible until there is a pointer. */}
-                                        <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-crimson transition-opacity duration-200 lg:opacity-0 lg:group-hover:opacity-100">
-                                            {copy.leadership_profile_label || 'View profile'}
-                                            <Icon name="arrow-up-right" className="h-3 w-3" />
-                                        </span>
-                                    </figcaption>
-                                  </button>
+                                  {hasLinkedIn ? (
+                                      <a
+                                          href={member.linkedin_url!}
+                                          target="_blank"
+                                          rel="noreferrer"
+                                          className="block w-full text-left"
+                                          aria-label={`View LinkedIn profile of ${member.name}`}
+                                      >
+                                          {cardInner}
+                                      </a>
+                                  ) : (
+                                      <button
+                                          type="button"
+                                          onClick={() => setSelected(member)}
+                                          className="block w-full text-left"
+                                          aria-label={`View profile of ${member.name}`}
+                                      >
+                                          {cardInner}
+                                      </button>
+                                  )}
                                 </figure>
                             </Reveal>
                         );

@@ -106,7 +106,7 @@ export default function About({ canLogin, canRegister, page, boardMembers }: Abo
                                         Our Mission
                                     </p>
                                     <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">{mission.heading}</h2>
-                                    <div className="article-prose mt-5 text-lg leading-8 text-white/65" dangerouslySetInnerHTML={{ __html: mission.body ?? '' }} />
+                                    <div className="article-prose mt-5 text-white/65" dangerouslySetInnerHTML={{ __html: mission.body ?? '' }} />
                                 </Reveal>
                             )}
                             {vision && (
@@ -117,7 +117,7 @@ export default function About({ canLogin, canRegister, page, boardMembers }: Abo
                                         Our Vision
                                     </p>
                                     <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">{vision.heading}</h2>
-                                    <div className="article-prose mt-5 text-lg leading-8 text-white/65" dangerouslySetInnerHTML={{ __html: vision.body ?? '' }} />
+                                    <div className="article-prose mt-5 text-white/65" dangerouslySetInnerHTML={{ __html: vision.body ?? '' }} />
                                 </Reveal>
                             )}
                         </div>
@@ -133,7 +133,7 @@ export default function About({ canLogin, canRegister, page, boardMembers }: Abo
                         </Reveal>
                         <Reveal delay={120}>
                             <div
-                                className="article-prose border-l-2 border-navy-800 pl-8 text-lg leading-9 text-ink-muted"
+                                className="article-prose border-l-2 border-navy-800 pl-8 text-ink-muted"
                                 dangerouslySetInnerHTML={{ __html: whatWeDo.body ?? '' }}
                             />
                         </Reveal>
@@ -181,7 +181,7 @@ export default function About({ canLogin, canRegister, page, boardMembers }: Abo
                         <Reveal delay={120}>
                             <SectionHeader eyebrow="History & Background" title={history.heading} />
                             <div
-                                className="article-prose mt-6 border-l-2 border-crimson pl-8 text-lg leading-9 text-ink-muted"
+                                className="article-prose mt-6 border-l-2 border-crimson pl-8 text-ink-muted"
                                 dangerouslySetInnerHTML={{ __html: history.body ?? '' }}
                             />
                         </Reveal>

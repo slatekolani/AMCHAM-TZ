@@ -22,8 +22,8 @@ export default function Authenticated({ user, header, children }: PropsWithChild
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-20 justify-between">
                         <div className="flex items-center">
-                            <Link href="/">
-                                <img src="/images/brand/amcham-logo.png" alt="AMCHAM Tanzania" className="h-12 w-auto" />
+                            <Link href="/" className="rounded-lg bg-white px-3 py-1.5">
+                                <img src="/images/brand/amcham-logo.png" alt="AMCHAM Tanzania" className="h-11 w-auto" />
                             </Link>
 
                             <div className="hidden space-x-2 sm:ms-10 sm:flex">

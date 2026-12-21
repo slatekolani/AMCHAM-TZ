@@ -67,11 +67,11 @@ export default function PageHero({
                 </h1>
                 {description && (
                     <>
-                        <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70 animate-fade-up-delay-2 sm:hidden">
+                        <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/70 animate-fade-up-delay-2 sm:hidden">
                             {truncateWords(stripHtml(description), 150)}
                         </p>
                         <div
-                            className="mt-6 hidden max-w-2xl text-lg leading-8 text-white/70 animate-fade-up-delay-2 sm:block [&_strong]:font-semibold [&_strong]:text-white"
+                            className="mt-6 hidden max-w-2xl text-[15px] leading-7 text-white/70 animate-fade-up-delay-2 sm:block sm:text-justify [font-size-adjust:0.52] [hyphens:auto] [&_strong]:font-semibold [&_strong]:text-white"
                             dangerouslySetInnerHTML={{ __html: description }}
                         />
                     </>

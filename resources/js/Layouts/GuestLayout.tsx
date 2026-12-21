@@ -44,12 +44,8 @@ export default function Guest({ children }: PropsWithChildren) {
                     <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(6,13,29,0.84)_0%,rgba(11,23,48,0.64)_50%,rgba(15,33,72,0.28)_100%)]" />
                     <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(6,13,29,0.48)_0%,rgba(6,13,29,0)_48%)]" />
                     <div className="relative flex min-h-screen flex-col p-10 xl:p-14">
-                        <Link href="/" className="inline-flex items-center gap-3.5">
-                            <img src={cms?.site_logo_image || '/images/brand/amcham-logo.png'} alt="AMCHAM Tanzania" className="h-16 w-auto" />
-                            <span className="flex flex-col leading-tight text-white">
-                                <span className="text-lg font-bold tracking-tight">{t('auth_brand_name', 'AmCham Tanzania')}</span>
-                                <span className="text-xs font-medium text-white/55">{t('auth_brand_descriptor', 'American Chamber of Commerce')}</span>
-                            </span>
+                        <Link href="/" className="inline-block w-fit rounded-xl bg-white px-5 py-4 shadow-card-lg">
+                            <img src={cms?.site_logo_image || '/images/brand/amcham-logo.png'} alt="AMCHAM Tanzania — American Chamber of Commerce" className="h-20 w-auto" />
                         </Link>
 
                         <div className="my-auto py-12">
@@ -70,7 +66,7 @@ export default function Guest({ children }: PropsWithChildren) {
                 <section className="flex min-h-screen flex-col">
                     <header className="flex h-20 items-center justify-between border-b border-[#e2e8f0] px-5 sm:px-8 lg:hidden">
                         <Link href="/">
-                            <img src={cms?.site_logo_image || '/images/brand/amcham-logo.png'} alt="AMCHAM Tanzania" className="h-11 w-auto" />
+                            <img src={cms?.site_logo_image || '/images/brand/amcham-logo.png'} alt="AMCHAM Tanzania — American Chamber of Commerce" className="h-14 w-auto" />
                         </Link>
                         <Link href="/" className="text-sm font-bold text-[#0f2148]">
                             {t('auth_public_site_link', 'Public site')}

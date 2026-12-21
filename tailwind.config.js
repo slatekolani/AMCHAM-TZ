@@ -13,8 +13,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Roboto', ...defaultTheme.fontFamily.sans],
-                display: ['Poppins', ...defaultTheme.fontFamily.sans],
+                sans: ['"Bodoni 72"', '"Bodoni Moda"', 'Didot', 'Georgia', ...defaultTheme.fontFamily.serif],
+                display: ['"Big Caslon"', '"Big Caslon FB"', 'Georgia', ...defaultTheme.fontFamily.serif],
             },
             colors: {
                 navy: {

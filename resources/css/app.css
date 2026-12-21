@@ -14,8 +14,25 @@
         color: #ffffff;
     }
 
-    body {
-        font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    /* Editorial justified setting for Bodoni body copy — only affects wrapped multi-line text.
+     *
+     * Bodoni is a didone with a small x-height (~0.44 of font size), so it reads quiet and thin
+     * at a given px value. font-size-adjust: 0.52 scales the glyphs to ~1.19x without touching
+     * the declared type scale or any layout box, which is what gives the face presence. Headings
+     * are exempt so the Big Caslon display sizes stay exactly as designed. */
+    p,
+    li,
+    dd,
+    blockquote {
+        font-size-adjust: 0.52;
+        text-align: justify;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        text-align: initial;
+        font-size-adjust: none;
     }
 
     :focus-visible {
@@ -27,7 +44,8 @@
 @layer components {
     /* Editorial article body — used on news / event detail pages. */
     .article-prose {
-        @apply text-lg leading-8 text-ink-muted;
+        @apply text-[15px] leading-7 text-ink-muted text-justify [hyphens:auto];
+        font-size-adjust: 0.52;
     }
 
     .article-prose > * + * {

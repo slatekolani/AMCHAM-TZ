@@ -55,9 +55,11 @@ export default function AdminLayout({ header, children }: PropsWithChildren<{ he
         <div className="flex min-h-screen bg-[#f4efe5] text-[#17213d]">
             <aside className="hidden w-64 shrink-0 border-r border-[#d7c8a9] bg-[#14234a] text-white lg:block">
                 <div className="border-b border-white/10 p-6">
-                    <Link href="/" className="flex items-center gap-3">
-                        <img src="/images/brand/amcham-logo.png" alt="AMCHAM Tanzania" className="h-10 w-auto" />
-                        <span className="text-xs font-black uppercase tracking-[0.2em] text-[#f0d99a]">Admin</span>
+                    <Link href="/" className="block">
+                        <span className="inline-block rounded-lg bg-white px-3 py-2">
+                            <img src="/images/brand/amcham-logo.png" alt="AMCHAM Tanzania" className="h-12 w-auto" />
+                        </span>
+                        <span className="mt-3 block text-xs font-black uppercase tracking-[0.2em] text-[#f0d99a]">Admin</span>
                     </Link>
                 </div>
                 <nav className="space-y-6 p-4">

@@ -2,6 +2,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
 import { BoardMember } from '@/types';
 import Icon from '@/Components/Public/Icon';
+import { splitTitle } from '@/utils/boardMember';
 
 /** Shared board profile modal so the homepage strip and the board page stay identical. */
 export default function BoardMemberDialog({
@@ -59,7 +60,13 @@ export default function BoardMemberDialog({
                                             <Dialog.Title className="mt-3 font-display text-3xl font-semibold text-navy-800">
                                                 {member.name}
                                             </Dialog.Title>
-                                            <p className="mt-3 font-semibold leading-7 text-navy-700">{member.role_title}</p>
+                                            <p className="mt-3 font-semibold leading-7 text-navy-700">
+                                                {(() => {
+                                                    const { seat, org } = splitTitle(member.role_title);
+                                                    if (seat && org) return `${seat} | ${org}`;
+                                                    return seat || org;
+                                                })()}
+                                            </p>
                                             <p className="mt-6 leading-7 text-ink-muted">
                                                 {member.bio ||
                                                     `${member.name} serves on the AMCHAM Tanzania Board, contributing leadership and industry perspective to the chamber's mission.`}
